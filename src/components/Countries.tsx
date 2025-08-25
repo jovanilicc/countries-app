@@ -1,0 +1,38 @@
+import Country from "./Country";
+import { Link } from "react-router";
+import type { CountryType } from "../utils/http";
+import { memo } from "react";
+import { motion } from "motion/react";
+
+type CountriesProps = {
+  countryList: CountryType[] | undefined;
+};
+const Countries = ({ countryList }: CountriesProps) => {
+  if (!countryList) {
+    return <p>Loading...</p>;
+  }
+
+  return (
+    <div>
+      <ul className="grid px-12 lg:px-0 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-16">
+        {countryList.map((country) => {
+          return (
+            <li key={country.name}>
+              <Link to={country.name.toLowerCase()}>
+                <Country
+                  flagsImg={country.flagsImg}
+                  capital={country.capital}
+                  population={country.population}
+                  region={country.region}
+                  name={country.name}
+                />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+};
+
+export default memo(Countries);

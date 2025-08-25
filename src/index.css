@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --primary-text: hsl(200, 15%, 8%);
+  --primary-bg: hsl(0, 0%, 95%); /* change to 99% after */
+  --input-color: hsl(0, 0%, 50%);
+  --primary-elements: hsl(0, 100%, 100%);
+}
+
+body {
+  font-family: "Nunito Sans", sans-serif;
+}
+
+@theme inline {
+  --font-nunito: "Nunito Sans", sans-serif;
+  --color-primary-text: var(--primary-text);
+  --color-primary-bg: var(--primary-bg);
+  --color-input-text: var(--input-color);
+  --color-primary-elements: var(--primary-elements);
+}
+
+.dark-theme {
+  --primary-text: hsl(0, 100%, 100%);
+  --primary-bg: hsl(207, 26%, 17%);
+  --primary-elements: hsl(209, 23%, 22%);
+}
