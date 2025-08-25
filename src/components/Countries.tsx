@@ -14,10 +14,14 @@ const Countries = ({ countryList }: CountriesProps) => {
 
   return (
     <div>
-      <ul className="grid px-12 lg:px-0 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-16">
+      <motion.ul
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1, transition: { duration: 1.5 } }}
+        className="grid px-12 lg:px-0 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-16"
+      >
         {countryList.map((country) => {
           return (
-            <li key={country.name}>
+            <motion.li layout key={country.name}>
               <Link to={country.name.toLowerCase()}>
                 <Country
                   flagsImg={country.flagsImg}
@@ -27,10 +31,10 @@ const Countries = ({ countryList }: CountriesProps) => {
                   name={country.name}
                 />
               </Link>
-            </li>
+            </motion.li>
           );
         })}
-      </ul>
+      </motion.ul>
     </div>
   );
 };

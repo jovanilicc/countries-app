@@ -1,5 +1,5 @@
 import CountryFilter from "../components/CountryFilter";
-import CountryInput from "../components/CountryInput";
+import SearchInput from "../components/SearchInput";
 import Countries from "../components/Countries";
 import { useState, useDeferredValue, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -52,11 +52,11 @@ const MainPage = () => {
   return (
     <>
       <section className="pb-20">
-        <div className="flex py-10 justify-between items-center">
-          <CountryInput
+        <div className="flex-col gap-10 flex sm:flex-row py-10 px-6 sm:justify-between sm:items-center">
+          <SearchInput
             searchQuery={searchQuery}
             handleSearch={handleSearch}
-          ></CountryInput>
+          ></SearchInput>
           <CountryFilter
             handleRegionFilter={handleRegionFilter}
           ></CountryFilter>

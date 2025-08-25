@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { RegionType } from "../pages/MainPage";
+import { AnimatePresence, motion } from "motion/react";
 type CountryFilterPropsType = {
   handleRegionFilter: (region: RegionType) => void;
 };
@@ -14,13 +15,15 @@ const selectItems: RegionType[] = [
 
 const CountryFilter = ({ handleRegionFilter }: CountryFilterPropsType) => {
   const [isOpen, setIsOpen] = useState(false);
-
+  const handleFilter = (region: RegionType) => {
+    handleRegionFilter(region);
+  };
   return (
     <>
-      <div className="relative  basis-1/5 font-semibold">
+      <div className="relative max-w-max md:max-w-none basis-1/5 font-semibold">
         <button
           onClick={() => setIsOpen((prev) => !prev)}
-          className="bg-primary-elements cursor-pointer flex items-center justify-between p-3 pl-5 relative text-left rounded-sm shadow-[0_0px_5px_-2px] shadow-input-text w-full"
+          className="bg-primary-elements cursor-pointer flex items-center justify-between p-3 pl-5 relative text-left rounded-sm shadow-[0_0px_5px_-2px] shadow-input-text w-full text-nowrap gap-2"
         >
           Filter by Region
           <span
@@ -38,19 +41,27 @@ const CountryFilter = ({ handleRegionFilter }: CountryFilterPropsType) => {
             </svg>
           </span>
         </button>
-        {isOpen && (
-          <ul className="bg-primary-elements rounded-sm shadow-[0_0px_5px_-2px] w-full shadow-input-text absolute top-13">
-            {selectItems.map((region: RegionType) => (
-              <li
-                key={region}
-                className="hover:bg-primary-bg cursor-pointer p-3 pl-5"
-                onClick={() => handleRegionFilter(region)}
-              >
-                {region[0].toUpperCase() + region.slice(1)}
-              </li>
-            ))}
-          </ul>
-        )}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.ul
+              initial={{ y: -20 }}
+              animate={{ y: 0 }}
+              exit={{ y: -20, opacity: 0 }}
+              className="bg-primary-elements rounded-sm shadow-[0_0px_5px_-2px] w-full z-10 shadow-input-text absolute top-13"
+            >
+              {selectItems.map((region: RegionType) => (
+                <motion.li
+                  // whileTap={{ background: "var(--primary-bg)" }}
+                  key={region}
+                  className={`active:bg-primary-bg hover:bg-primary-bg cursor-pointer transition-colors duration-200 p-3 pl-5`}
+                  onClick={() => handleFilter(region)}
+                >
+                  {region[0].toUpperCase() + region.slice(1)}
+                </motion.li>
+              ))}
+            </motion.ul>
+          )}
+        </AnimatePresence>
       </div>
     </>
   );

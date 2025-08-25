@@ -1,13 +1,13 @@
-type CountryInputType = {
+type SearchInputType = {
   handleSearch: (event: React.ChangeEvent<HTMLInputElement>) => void;
   searchQuery: string;
 };
-const CountryInput = ({ searchQuery, handleSearch }: CountryInputType) => {
+const SearchInput = ({ searchQuery, handleSearch }: SearchInputType) => {
   return (
     <>
       <label
         htmlFor="country"
-        className="flex items-center gap-5 py-1 px-5 bg-primary-elements shadow-[0_0px_5px_-2px] shadow-input-text basis-2/5 rounded-sm"
+        className="flex items-center max-w-max md:max-w-none gap-5 py-1 px-5 bg-primary-elements shadow-[0_0px_5px_-2px] shadow-input-text basis-2/5 rounded-sm"
       >
         <span>
           <svg
@@ -33,4 +33,4 @@ const CountryInput = ({ searchQuery, handleSearch }: CountryInputType) => {
   );
 };
 
-export default CountryInput;
+export default SearchInput;
