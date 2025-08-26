@@ -4,7 +4,7 @@ import { fetchCountry } from "../utils/http";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router";
 import { motion } from "motion/react";
-
+import { PuffLoader } from "react-spinners";
 const SingleCountry = () => {
   const slug = useParams()?.countryName;
   const {
@@ -16,7 +16,13 @@ const SingleCountry = () => {
     queryFn: () => fetchCountry(slug),
   });
   if (!countryData) {
-    return <p>Loading...</p>;
+    return (
+      <div className="pt-20 mx-auto flex justify-center">
+        <div>
+          <PuffLoader size={250} />
+        </div>
+      </div>
+    );
   }
   const { name, borders, flagsImg, ...details } = countryData;
   return (

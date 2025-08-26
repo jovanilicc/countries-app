@@ -3,13 +3,20 @@ import { Link } from "react-router";
 import type { CountryType } from "../utils/http";
 import { memo } from "react";
 import { motion } from "motion/react";
+import { PuffLoader } from "react-spinners";
 
 type CountriesProps = {
   countryList: CountryType[] | undefined;
 };
 const Countries = ({ countryList }: CountriesProps) => {
   if (!countryList) {
-    return <p>Loading...</p>;
+    return (
+      <div className="pt-20 mx-auto flex justify-center">
+        <div>
+          <PuffLoader size={250} />
+        </div>
+      </div>
+    );
   }
 
   return (

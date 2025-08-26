@@ -4,6 +4,7 @@ import Countries from "../components/Countries";
 import { useState, useDeferredValue, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchCountries } from "../utils/http";
+import { PuffLoader } from "react-spinners";
 export type RegionType =
   | "none"
   | "africa"
@@ -12,12 +13,7 @@ export type RegionType =
   | "europe"
   | "oceania";
 const MainPage = () => {
-  const {
-    data: originalCountryList,
-    isLoading,
-    isPending,
-    error,
-  } = useQuery({
+  const { data: originalCountryList, error } = useQuery({
     queryKey: ["countries"],
     queryFn: () => fetchCountries(),
   });
@@ -61,7 +57,15 @@ const MainPage = () => {
             handleRegionFilter={handleRegionFilter}
           ></CountryFilter>
         </div>
-        <Countries countryList={filteredCountryList} />
+        {originalCountryList ? (
+          <Countries countryList={filteredCountryList} />
+        ) : (
+          <div className="pt-20 mx-auto flex justify-center">
+            <div>
+              <PuffLoader size={250} />
+            </div>
+          </div>
+        )}
       </section>
     </>
   );
