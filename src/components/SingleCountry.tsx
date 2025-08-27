@@ -15,6 +15,14 @@ const SingleCountry = () => {
     queryKey: ["country", { slug }],
     queryFn: () => fetchCountry(slug),
   });
+  if (error) {
+    return (
+      <p className="text-center pt-10 text-2xl">
+        {error.message}.{" "}
+        <span className="block">Please go back and try again.</span>
+      </p>
+    );
+  }
   if (!countryData) {
     return (
       <div className="pt-20 mx-auto flex justify-center">
@@ -24,6 +32,7 @@ const SingleCountry = () => {
       </div>
     );
   }
+
   const { name, borders, flagsImg, ...details } = countryData;
   return (
     <motion.article

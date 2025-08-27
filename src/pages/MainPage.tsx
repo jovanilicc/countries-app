@@ -57,8 +57,16 @@ const MainPage = () => {
             handleRegionFilter={handleRegionFilter}
           ></CountryFilter>
         </div>
+
         {originalCountryList ? (
           <Countries countryList={filteredCountryList} />
+        ) : error ? (
+          <p className="text-center pt-10 text-2xl">
+            {error.message}.{" "}
+            <span className="block">
+              Please refresh the page or try again later.
+            </span>
+          </p>
         ) : (
           <div className="pt-20 mx-auto flex justify-center">
             <div>
