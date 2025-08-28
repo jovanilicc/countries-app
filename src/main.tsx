@@ -6,15 +6,17 @@ import Layout from "./pages/Layout";
 import MainPage from "./pages/MainPage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import CountryPage from "./pages/CountryPage";
-
+import ErrorPage from "./pages/ErrorPage";
 const queryClient = new QueryClient();
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout />,
+
     children: [
       { index: true, element: <MainPage></MainPage> },
+      { path: "*", element: <ErrorPage /> },
       { path: "/:countryName", element: <CountryPage></CountryPage> },
     ],
   },
