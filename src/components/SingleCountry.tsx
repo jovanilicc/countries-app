@@ -7,11 +7,7 @@ import { motion } from "motion/react";
 import { PuffLoader } from "react-spinners";
 const SingleCountry = () => {
   const slug = useParams()?.countryName;
-  const {
-    data: countryData,
-    isLoading,
-    error,
-  } = useQuery({
+  const { data: countryData, error } = useQuery({
     queryKey: ["country", { slug }],
     queryFn: () => fetchCountry(slug),
   });
